@@ -1,0 +1,441 @@
+{
+  "apiName": "Throttled Error Response Test",
+  "auth": undefined,
+  "authSchemes": {},
+  "globalHeaders": [],
+  "navigation": undefined,
+  "rootPackage": {
+    "endpoints": [
+      {
+        "auth": false,
+        "authV2": undefined,
+        "availability": undefined,
+        "defaultEnvironment": undefined,
+        "description": undefined,
+        "environments": undefined,
+        "errors": undefined,
+        "errorsV2": [
+          {
+            "availability": undefined,
+            "description": "Request was throttled.",
+            "examples": [
+              {
+                "description": undefined,
+                "name": undefined,
+                "responseBody": {
+                  "type": "json",
+                  "value": {
+                    "detail": "Request was throttled. Expected available in 10 seconds.",
+                  },
+                },
+              },
+            ],
+            "headers": [
+              {
+                "availability": undefined,
+                "description": "Number of seconds to wait before the next request.",
+                "key": "Retry-After",
+                "type": {
+                  "defaultValue": undefined,
+                  "itemType": {
+                    "type": "primitive",
+                    "value": {
+                      "default": undefined,
+                      "exclusiveMaximum": undefined,
+                      "exclusiveMinimum": undefined,
+                      "maximum": undefined,
+                      "minimum": undefined,
+                      "multipleOf": undefined,
+                      "type": "double",
+                    },
+                  },
+                  "type": "optional",
+                },
+              },
+            ],
+            "isWildcard": undefined,
+            "name": "TooManyRequestsError",
+            "statusCode": 429,
+            "type": {
+              "type": "alias",
+              "value": {
+                "default": undefined,
+                "type": "id",
+                "value": "GetResourceRequestTooManyRequestsError",
+              },
+            },
+          },
+        ],
+        "examples": [
+          {
+            "codeSamples": undefined,
+            "description": "",
+            "headers": {},
+            "name": undefined,
+            "path": "/api/resource",
+            "pathParameters": {},
+            "queryParameters": {},
+            "requestBody": undefined,
+            "requestBodyV3": undefined,
+            "responseBody": {
+              "id": "string",
+              "name": "string",
+            },
+            "responseBodyV3": {
+              "type": "json",
+              "value": {
+                "id": "string",
+                "name": "string",
+              },
+            },
+            "responseHeaders": {
+              "X-Api-Result": {
+                "content_type": "image/jpeg",
+              },
+              "X-Media-Example": {
+                "transport": "delta",
+              },
+              "X-RateLimit-Remaining": 99,
+              "X-Schema-Ref-Example": {
+                "content_type": "image/jpeg",
+              },
+            },
+            "responseStatusCode": 200,
+          },
+          {
+            "codeSamples": undefined,
+            "description": undefined,
+            "headers": {},
+            "name": undefined,
+            "path": "/api/resource",
+            "pathParameters": {},
+            "queryParameters": {},
+            "requestBody": undefined,
+            "requestBodyV3": undefined,
+            "responseBody": undefined,
+            "responseBodyV3": {
+              "type": "json",
+              "value": {
+                "detail": "Request was throttled. Expected available in 10 seconds.",
+              },
+            },
+            "responseHeaders": {
+              "Retry-After": 10,
+            },
+            "responseStatusCode": 429,
+          },
+        ],
+        "headers": [],
+        "id": "getResource",
+        "includeInApiExplorer": undefined,
+        "method": "GET",
+        "multiAuth": undefined,
+        "name": "Get a resource",
+        "originalEndpointId": "endpoint_.getResource",
+        "path": {
+          "parts": [
+            {
+              "type": "literal",
+              "value": "",
+            },
+            {
+              "type": "literal",
+              "value": "/api/resource",
+            },
+          ],
+          "pathParameters": [],
+        },
+        "protocol": {
+          "type": "rest",
+        },
+        "queryParameters": [],
+        "request": undefined,
+        "requestsV2": {
+          "requests": undefined,
+        },
+        "response": {
+          "description": "Success response",
+          "isWildcard": undefined,
+          "statusCode": 200,
+          "type": {
+            "type": "reference",
+            "value": {
+              "default": undefined,
+              "type": "id",
+              "value": "getResource_Response_200",
+            },
+          },
+        },
+        "responseHeaders": [
+          {
+            "availability": undefined,
+            "description": "Requests remaining in the current window.",
+            "key": "X-RateLimit-Remaining",
+            "type": {
+              "defaultValue": undefined,
+              "itemType": {
+                "type": "primitive",
+                "value": {
+                  "default": undefined,
+                  "exclusiveMaximum": undefined,
+                  "exclusiveMinimum": undefined,
+                  "maximum": undefined,
+                  "minimum": undefined,
+                  "multipleOf": undefined,
+                  "type": "integer",
+                },
+              },
+              "type": "optional",
+            },
+          },
+          {
+            "availability": undefined,
+            "description": "JSON-encoded result metadata.",
+            "key": "X-Api-Result",
+            "type": {
+              "defaultValue": undefined,
+              "itemType": {
+                "default": undefined,
+                "type": "id",
+                "value": "ApiResult",
+              },
+              "type": "optional",
+            },
+          },
+          {
+            "availability": undefined,
+            "description": "Result declared via direct schema ref.",
+            "key": "X-Schema-Ref-Example",
+            "type": {
+              "defaultValue": undefined,
+              "itemType": {
+                "default": undefined,
+                "type": "id",
+                "value": "ApiResult",
+              },
+              "type": "optional",
+            },
+          },
+          {
+            "availability": undefined,
+            "description": "Example declared on the media type object.",
+            "key": "X-Media-Example",
+            "type": {
+              "defaultValue": undefined,
+              "itemType": {
+                "default": undefined,
+                "type": "id",
+                "value": "ApiResourceGetResponsesHeadersXMediaExample",
+              },
+              "type": "optional",
+            },
+          },
+        ],
+        "responsesV2": {
+          "responses": [
+            {
+              "description": "Success response",
+              "isWildcard": undefined,
+              "statusCode": 200,
+              "type": {
+                "type": "reference",
+                "value": {
+                  "default": undefined,
+                  "type": "id",
+                  "value": "getResource_Response_200",
+                },
+              },
+            },
+          ],
+        },
+        "slug": undefined,
+        "subtitle": undefined,
+      },
+    ],
+    "graphqlOperations": [],
+    "pointsTo": undefined,
+    "subpackages": [],
+    "types": [
+      "ApiResult",
+    ],
+    "webhooks": [],
+    "websockets": [],
+  },
+  "snippetsConfiguration": {
+    "csharpSdk": undefined,
+    "goSdk": undefined,
+    "javaSdk": undefined,
+    "phpSdk": undefined,
+    "pythonSdk": undefined,
+    "rubySdk": undefined,
+    "rustSdk": undefined,
+    "swiftSdk": undefined,
+    "typescriptSdk": undefined,
+  },
+  "specVersion": "1.0.0",
+  "subpackages": {},
+  "types": {
+    "ApiResourceGetResponsesHeadersXMediaExample": {
+      "availability": undefined,
+      "description": undefined,
+      "displayName": undefined,
+      "examples": [
+        {
+          "transport": "string",
+        },
+      ],
+      "name": "ApiResourceGetResponsesHeadersXMediaExample",
+      "shape": {
+        "extends": [],
+        "extraProperties": undefined,
+        "properties": [
+          {
+            "availability": undefined,
+            "description": undefined,
+            "key": "transport",
+            "propertyAccess": undefined,
+            "valueType": {
+              "type": "primitive",
+              "value": {
+                "default": undefined,
+                "format": undefined,
+                "maxLength": undefined,
+                "minLength": undefined,
+                "regex": undefined,
+                "type": "string",
+              },
+            },
+          },
+        ],
+        "type": "object",
+      },
+    },
+    "ApiResult": {
+      "availability": undefined,
+      "description": undefined,
+      "displayName": undefined,
+      "examples": [
+        {
+          "content_type": "image/jpeg",
+        },
+      ],
+      "name": "ApiResult",
+      "shape": {
+        "extends": [],
+        "extraProperties": undefined,
+        "properties": [
+          {
+            "availability": undefined,
+            "description": undefined,
+            "key": "content_type",
+            "propertyAccess": undefined,
+            "valueType": {
+              "type": "primitive",
+              "value": {
+                "default": undefined,
+                "format": undefined,
+                "maxLength": undefined,
+                "minLength": undefined,
+                "regex": undefined,
+                "type": "string",
+              },
+            },
+          },
+        ],
+        "type": "object",
+      },
+    },
+    "GetResourceRequestTooManyRequestsError": {
+      "availability": undefined,
+      "description": undefined,
+      "displayName": undefined,
+      "examples": [
+        {
+          "detail": "Request was throttled. Expected available in 10 seconds.",
+        },
+      ],
+      "name": "GetResourceRequestTooManyRequestsError",
+      "shape": {
+        "extends": [],
+        "extraProperties": undefined,
+        "properties": [
+          {
+            "availability": undefined,
+            "description": undefined,
+            "key": "detail",
+            "propertyAccess": undefined,
+            "valueType": {
+              "defaultValue": undefined,
+              "itemType": {
+                "type": "primitive",
+                "value": {
+                  "default": undefined,
+                  "format": undefined,
+                  "maxLength": undefined,
+                  "minLength": undefined,
+                  "regex": undefined,
+                  "type": "string",
+                },
+              },
+              "type": "optional",
+            },
+          },
+        ],
+        "type": "object",
+      },
+    },
+    "getResource_Response_200": {
+      "availability": undefined,
+      "description": undefined,
+      "displayName": undefined,
+      "examples": [
+        {
+          "id": "string",
+          "name": "string",
+        },
+      ],
+      "name": "getResource_Response_200",
+      "shape": {
+        "extends": [],
+        "extraProperties": undefined,
+        "properties": [
+          {
+            "availability": undefined,
+            "description": undefined,
+            "key": "id",
+            "propertyAccess": undefined,
+            "valueType": {
+              "type": "primitive",
+              "value": {
+                "default": undefined,
+                "format": undefined,
+                "maxLength": undefined,
+                "minLength": undefined,
+                "regex": undefined,
+                "type": "string",
+              },
+            },
+          },
+          {
+            "availability": undefined,
+            "description": undefined,
+            "key": "name",
+            "propertyAccess": undefined,
+            "valueType": {
+              "type": "primitive",
+              "value": {
+                "default": undefined,
+                "format": undefined,
+                "maxLength": undefined,
+                "minLength": undefined,
+                "regex": undefined,
+                "type": "string",
+              },
+            },
+          },
+        ],
+        "type": "object",
+      },
+    },
+  },
+}

@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fern-api/fern/main/fern.schema.json
+
+types:
+  WithDocs:
+    properties:
+      docs: optional<string>
+  WithDocsAndAvailability:
+    extends: WithDocs
+    properties:
+      availability: optional<Availability>
+  FernFilepath:
+    properties:
+      allParts: list<NameOrString>
+      packagePath: list<NameOrString>
+      file: optional<NameOrString>
+
+  # names
+
+  Name:
+    properties:
+      originalName: string
+      camelCase: SafeAndUnsafeString
+      pascalCase: SafeAndUnsafeString
+      snakeCase: SafeAndUnsafeString
+      screamingSnakeCase: SafeAndUnsafeString
+  NameOrString:
+    discriminated: false
+    union:
+      - string
+      - Name
+  DisplayName: string
+  NameAndWireValue:
+    properties:
+      wireValue: string
+      name: NameOrString
+  NameAndWireValueOrString:
+    discriminated: false
+    union:
+      - string
+      - NameAndWireValue
+  SafeAndUnsafeString:
+    properties:
+      unsafeName:
+        docs: this name might overlap with reserved keywords of the language being
+          generated
+        type: string
+      safeName:
+        docs: this name will NOT overlap with reserved keywords of the language being
+          generated
+        type: string
+  EscapedString:
+    docs: |
+      Defines the original string, and its escaped-equivalent (depending on the target programming language).
+      This is particularly relevant to example string literals.
+
+      For example, in Python we escape strings that contain single or double quotes by using triple quotes,
+      in Go we use backticks, etc.
+    properties:
+      original: string
+
+  WithJsonExample:
+    properties:
+      jsonExample: unknown
+
+  WithContentType:
+    properties:
+      contentType: optional<string>
+
+  # ids
+
+  SubpackageId: string
+  ServiceId: string
+  EndpointId: string
+  TypeId: string
+  ErrorId: string
+  WebhookGroupId: string
+  WebhookId: string
+  WebSocketChannelId: string
+  FeatureId: string
+
+  # declarations
+
+  Declaration:
+    extends: WithDocs
+    properties:
+      availability: optional<Availability>
+  Availability:
+    properties:
+      status: AvailabilityStatus
+      message: optional<string>
+  Deprecation:
+    docs: |
+      Structured deprecation details for an endpoint or webhook, from the `x-fern-deprecation`
+      OpenAPI extension. Dates are kept as written in the spec.
+    properties:
+      announced:
+        type: optional<string>
+        docs: When the deprecation was announced, e.g. `2026-10-29`.
+      sunset:
+        type: optional<string>
+        docs: When the endpoint stops working, e.g. `2027-01-15T00:00:00Z` or an HTTP-date.
+      successor: optional<DeprecationSuccessor>
+  DeprecationSuccessor:
+    docs: The endpoint that replaces a deprecated one.
+    properties:
+      method:
+        type: optional<string>
+        docs: HTTP method of the replacement endpoint, e.g. `GET`.
+      path:
+        type: optional<string>
+        docs: Path of the replacement endpoint, e.g. `/v3.2/revenue`.
+      url:
+        type: optional<string>
+        docs: Absolute URL of the replacement's documentation.
+  AvailabilityStatus:
+    enum:
+      - IN_DEVELOPMENT
+      - PRE_RELEASE
+      - GENERAL_AVAILABILITY
+      - DEPRECATED
+      - ALPHA
+      - BETA
+      - PREVIEW
+      - LEGACY
+
+  # references
+
+  EndpointReference:
+    properties:
+      endpointId: EndpointId
+      serviceId: ServiceId
+      subpackageId:
+        type: optional<SubpackageId>
+        docs: |
+          The subpackage that defines the endpoint. If empty, the endpoint is
+          defined in the root package.

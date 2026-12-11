@@ -1,0 +1,7 @@
+# Default catch-all — keep at top so specific rules below override it.
+# * @???
+
+# Catch all for generators
+
+
+# Specific rules for generators

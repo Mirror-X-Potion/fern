@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/User"
+      },
+      "description": "Current page of results from the requested resource."
+    },
+    "paging": {
+      "$ref": "#/definitions/PagingCursors"
+    }
+  },
+  "required": [
+    "results",
+    "paging"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "User": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "email"
+      ],
+      "additionalProperties": false
+    },
+    "PagingCursors": {
+      "type": "object",
+      "properties": {
+        "next": {
+          "type": "string",
+          "description": "Cursor for the next page of results."
+        },
+        "previous": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Cursor for the previous page of results."
+        }
+      },
+      "required": [
+        "next"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
